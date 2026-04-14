@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ANC CDSS Form</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f7fb;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h2 {
+            color: #0b3d91;
+        }
+
+        form {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    width: 95%;
+    margin: auto;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+        input {
+            padding: 8px;
+            margin: 5px 0;
+            width: 100%;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            background: #0b3d91;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        button:hover {
+            background: #062a66;
+        }
+    </style>
+
+</head>
+<body>
+
+    <h2>ANC First Visit CDSS</h2>
+
+    <form action="/submit" method="post">
+
+        <!-- BASIC -->
+        Age: <input type="number" name="age" required><br><br>
+
+        Blood Pressure:
+        <input type="number" name="bp_sys" placeholder="Systolic" required>
+        /
+        <input type="number" name="bp_dia" placeholder="Diastolic" required><br><br>
+        Pulse:
+    <input type="number" name="pulse" required><br><br>
+
+        Gravidity: <input type="number" name="gravidity" required><br><br>
+        Parity: <input type="number" name="parity" required><br><br>
+        Abortions: <input type="number" name="abortion" required><br><br>
+
+        Hemoglobin (Hb): <input type="number" step="0.1" name="hb" required><br><br>
+        Temperature: <input type="number" step="0.1" name="temp" required><br><br>
+        Height (cm): <input type="number" name="height" required><br><br>
+        Fundal Height: <input type="number" name="fundal" required><br><br>
+        Fetal Heart Rate: <input type="number" name="fhr" required><br><br>
+
+        Urine Protein (1=Positive, 0=Negative): <input type="number" name="protein" required><br><br>
+        Urine Glucose (1=Positive, 0=Negative): <input type="number" name="glucose" required><br><br>
+        Blood Sugar: <input type="number" step="0.1" name="sugar" required><br><br>
+
+        Blood Group (1=RH Negative, 0=RH Positive): <input type="number" name="rh" required><br><br>
+        HIV Test (1=Positive, 0=Negative): <input type="number" name="hiv" required><br><br>
+        Syphilis Test (1=Negavive, 0=Negative): <input type="number" name="syphilis" required><br><br>
+        HbsAg (1=Positive, 0=Negative): <input type="number" name="hbsag" required><br><br>
+
+        <!-- HISTORY -->
+        Previous C-section (1=Yes, 0=No): <input type="number" name="csection" required><br><br>
+        History of GHTN (1=Yes, 0=No): <input type="number" name="history_htn" required><br><br>
+        History of PPH (1=Yes, 0=No): <input type="number" name="pph" required><br><br>
+        History of APH (1=Yes, 0=No): <input type="number" name="aph" required><br><br>
+        History of IUFD/Still Birth/END (1=Yes, 0=No): <input type="number" name="iufd" required><br><br>
+        History of Preterm Delivery (1=Yes, 0=No): <input type="number" name="preterm" required><br><br>
+        History of LBW (1=Yes, 0=No): <input type="number" name="lbw" required><br><br>
+
+        History of DM (1=Yes, 0=No): <input type="number" name="history_dm" required><br><br>
+        History of Asthma (1=Yes, 0=No): <input type="number" name="asthma" required><br><br>
+        History of Anemia (1=Yes, 0=No): <input type="number" name="anemia_history" required><br><br>
+        History of Cardiac Disease (1=Yes, 0=No): <input type="number" name="cardiac" required><br><br>
+        History of Epilepsy (1=Yes, 0=No): <input type="number" name="epilepsy" required><br><br>
+        Past Surgical History (1=Yes, 0=No): <input type="number" name="surgery" required><br><br>
+        Unexplained Scar (1=Yes, 0=No): <input type="number" name="scar" required><br><br>
+        Family Medical History (1=Yes, 0=No): <input type="number" name="family_history" required><br><br>
+        History of Substance Use (1=Yes, 0=No): <input type="number" name="substance" required><br><br>
+
+        <!-- DANGER SIGNS -->
+        Vaginal Bleeding (1=Yes, 0=No): <input type="number" name="bleeding" required><br><br>
+        Severe Headache (1=Yes, 0=No): <input type="number" name="headache" required><br><br>
+        Blurred Vision (1=Yes, 0=No): <input type="number" name="vision" required><br><br>
+        Swelling of Face/Hands (1=Yes, 0=No) : <input type="number" name="swelling" required><br><br>
+        Reduced Fetal Movement (1=Yes, 0=No): <input type="number" name="movement" required><br><br>
+        Convulsions / Loss of Consciousness (1=Yes, 0=No): <input type="number" name="convulsion" required><br><br>
+        Severe Abdominal Pain (1=Yes, 0=No): <input type="number" name="abdominal_pain" required><br><br>
+        Fluid Leakage (1=Yes, 0=No): <input type="number" name="fluid_leak" required><br><br>
+
+        <button type="submit">Check Risk</button>
+
+    </form>
+    <hr><br>
+
+<h2>ANC Follow-Up Visit CDSS</h2>
+
+<form action="/submit_followup" method="post">
+
+    Blood Pressure:
+    <input type="number" name="bp_sys" placeholder="Systolic" required>
+    /
+    <input type="number" name="bp_dia" placeholder="Diastolic" required><br><br>
+
+    Pulse: <input type="number" name="pulse" required><br><br>
+
+    Temperature: <input type="number" step="0.1" name="temp" required><br><br>
+
+    Fundal Height: <input type="number" name="fundal" required><br><br>
+
+    Fetal Heart Rate: <input type="number" name="fhr" required><br><br>
+
+    Reduced Fetal Movement (1=Yes, 0=No):
+    <input type="number" name="movement" required><br><br>
+
+    Hemoglobin (Hb):
+    <input type="number" step="0.1" name="hb" required><br><br>
+
+    Blood Sugar:
+    <input type="number" step="0.1" name="sugar" required><br><br>
+
+    Danger Signs (1=Yes, 0=No):
+    <input type="number" name="danger" required><br><br>
+
+    <button type="submit">Check Follow-Up Risk</button>
+
+</form>
+</body>
+</html>

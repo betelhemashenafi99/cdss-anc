@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CDSS Result</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #eef2f7;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h2 {
+            color: #0b3d91;
+        }
+
+        h3 {
+            color: #333;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .card {
+            background: white;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            box-shadow: 0 0 8px rgba(0,0,0,0.1);
+            border-left: 6px solid #0b3d91;
+        }
+
+        .risk-title {
+            font-weight: bold;
+            color: #b30000;
+        }
+
+        .recommendation {
+            margin-top: 5px;
+            color: #333;
+        }
+
+        .no-risk {
+            background: #e6ffe6;
+            padding: 15px;
+            border-radius: 10px;
+            color: green;
+            font-weight: bold;
+        }
+
+        .age-box {
+            background: #fff;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            box-shadow: 0 0 6px rgba(0,0,0,0.1);
+        }
+    </style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <!-- TITLE -->
+    {% if mode == "first" %}
+        <h2>ANC First Visit Risk Report</h2>
+    {% elif mode == "followup" %}
+        <h2>ANC Follow-Up Visit Report</h2>
+    {% endif %}
+
+    <!-- AGE (ONLY FIRST VISIT) -->
+    {% if mode == "first" %}
+        <div class="age-box">
+            <b>Age:</b> {{ age }}
+        </div>
+    {% endif %}
+
+    <!-- FIRST VISIT RESULTS -->
+    {% if mode == "first" %}
+
+        <h3>Detected Risks</h3>
+
+        {% if risks|length == 0 %}
+            <div class="no-risk">No risks detected ✅</div>
+        {% else %}
+
+            {% for r in risks %}
+            <div class="card">
+                <div class="risk-title">{{ r.risk }}</div>
+                <div class="recommendation">→ {{ r.recommendation }}</div>
+            </div>
+            {% endfor %}
+
+        {% endif %}
+
+    {% endif %}
+
+    <!-- FOLLOW-UP RESULTS -->
+    {% if mode == "followup" %}
+
+        <h3>Follow-Up Plan</h3>
+
+        {% if followup|length == 0 %}
+            <div class="no-risk">No complications detected ✅</div>
+        {% else %}
+
+            {% for f in followup %}
+            <div class="card">
+                {{ f }}
+            </div>
+            {% endfor %}
+
+        {% endif %}
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
